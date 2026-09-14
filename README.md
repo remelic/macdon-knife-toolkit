@@ -1,2 +1,3 @@
-# macdon-knife-toolkit
 MacDon Knife Tool
+
+Currently only does Coarse Knives.
