@@ -1,0 +1,86 @@
+/*
+MacDon colors:
+#AA192D
+#FFFFFF
+#D58C96
+#000000
+*/
+body {
+	font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+	max-width: 1300px;
+	margin: 40px auto;
+	padding: 0 20px;
+	color: #333;
+	background-color: #000;
+	box-sizing: border-box;
+}
+.container {
+	background: #333;
+	padding: 25px;
+	border-radius: 8px;
+	box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+#flexdiv {
+	display: flex;
+	flex-direction: row;
+	gap: 20px;
+}
+#form-container {
+	width: 50%;
+}
+#results-group {
+	width: 50%;
+}
+.form-group {
+	width: 100%;
+	margin-bottom: 20px;
+}
+h3, h2 {
+	color:#AA192D;
+}
+label {
+	display: block;
+	font-weight: bold;
+	margin-bottom: 8px;
+	margin-top: 13px;
+	color: #bbb;
+}
+select {
+	width: 100%;
+	padding: 10px;
+	font-size: 16px;
+	border: 1px solid #ccc;
+	border-radius: 4px;
+}
+.results-box {
+	padding: 15px;
+	background-color: #222;
+	color: #FFF;
+	border: 1px solid #e0e0e0;
+	border-radius: 4px;
+	min-height: 100px;
+}
+td {
+	padding: 5px;
+}
+table {
+	width: 100%;
+}
+.empty-message {
+	color: #666;
+	font-style: italic;
+}
+.part-number {
+	color:#D58C96;
+}
+select {
+	background-color: #222;
+	color: #FFF;
+}
+input[type="text"] {
+	background-color: #333;
+}
+input::placeholder {
+  color: #999999;
+  font-style: italic;
+}

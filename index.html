@@ -1,0 +1,282 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>Macdon Knives Tool</title>
+        <link rel="stylesheet" href="style.css" />
+    </head>
+    <body>
+        <div class="container">
+            <h2>Macdon Knives Tool</h2>
+			<div id="flexdiv">
+				<div id="form-container">
+					<div class="form-group">
+						<label for="modelSelect">Model:</label>
+						<select id="modelSelect" onchange="updateFootage()">
+							<option value="">-- Choose a Model --</option>
+						</select>
+
+						<label for="knifeSelect">Knife:</label>
+						<select id="knifeSelect" onchange="updateFootage()">
+							<option value="">-- Choose a Knife --</option>
+							<option value="single">Single Knife</option>
+							<option value="double">Double Knife</option>
+						</select>
+
+						<label for="coarseSelect">Coarse:</label>
+						<select id="coarseSelect" onchange="">
+							<option value="">-- Choose a Coarse --</option>
+							<option value="fine">Fine</option>
+							<option value="coarse" selected>Coarse</option>
+							<option value="ultra">Ultra-Coarse</option>
+						</select>
+
+						<label for="segmentSelect">Segmentation:</label>
+						<select id="segmentSelect" onchange="">
+							<option value="">-- Choose Segmentation --</option>
+							<option value="segmented" selected>Segmented</option>
+							<option value="unsegmented">Non-Segmented</option>
+						</select>
+
+						<label for="footageSelect">Footage:</label>
+						<select id="footageSelect">
+							<option value="">-- Select Footage --</option>
+							<option value="20">20</option>
+							<option value="25">25</option>
+							<option value="30">30</option>
+							<option value="35">35</option>
+							<option value="40">40</option>
+							<option value="45">45</option>
+							<option value="50">50</option>
+							<option value="55">55</option>
+							<option value="60">60</option>
+						</select>
+					</div>
+				</div>
+				<div id="results-group">
+					<label>Compatible Parts:</label>
+					<div class="results-box" id="resultsContainer">
+						<p class="empty-message">Select a model above to see its compatible parts.</p>
+					</div>
+				</div>
+			</div>
+        </div>
+        <script src="parts.js"></script>
+        <script src="matrix.js"></script>
+        <script>
+            const modelDropdown = document.getElementById("modelSelect");
+            const seen = new Set();
+            
+            
+            matrixData.forEach((row) => {
+                if (seen.has(row.model)) return;
+                seen.add(row.model);
+
+                const option = document.createElement("option");
+                option.value = row.model;
+                option.textContent = row.model;
+                modelDropdown.appendChild(option);
+            });            
+
+            function updateFootage() {
+                const footParent = footageSelect;
+                footParent.innerHTML = "";
+                const model = modelSelect.value;
+				const knife = knifeSelect.value;
+                if (model === "D/FD" && knife === "single") {
+                    const options =
+                        "<option value=''>-- Select Footage --</option>" +
+                        "<option value='20'>20</option>" +
+                        "<option value='21'>21</option>" +
+                        "<option value='25'>25</option>" +
+                        "<option value='30'>30</option>" +
+                        "<option value='35'>35</option>" +
+                        "<option value='36'>36</option>" +
+                        "<option value='39'>39</option>" +
+                        "<option value='40'>40</option>";
+                    footParent.innerHTML = options;
+                }
+                if (model === "D/FD" && knife === "double") {
+                    const options =
+                        "<option value=''>-- Select Footage --</option>" +
+                        "<option value='20'>20</option>" +
+                        "<option value='25'>25</option>" +
+                        "<option value='30'>30</option>" +
+                        "<option value='35'>35</option>" +
+                        "<option value='40'>40</option>" +
+                        "<option value='45'>45</option>";
+                    footParent.innerHTML = options;
+                }
+                if (model === "972-DK" && knife === "double") {
+                    const options =
+                        "<option value=''>-- Select Footage --</option>" +
+                        "<option value='21'>21</option>" +
+                        "<option value='25'>25</option>" +
+                        "<option value='30'>30</option>" +
+                        "<option value='36'>36</option>";
+                    footParent.innerHTML = options;
+                }
+                if (model === "A30/40") {
+                    const options =
+                        "<option value=''>-- Select Footage --</option>" +
+                        "<option value='14'>14</option>" +
+                        "<option value='16'>16</option>";
+                    footParent.innerHTML = options;
+                }
+                if (model === "FD2" && knife === "single") {
+                    const options =
+                        "<option value=''>-- Select Footage --</option>" +
+                        "<option value='20'>20</option>" +
+                        "<option value='25'>25</option>" +
+                        "<option value='30'>30</option>" +
+                        "<option value='35'>35</option>" +
+                        "<option value='40'>40</option>";
+                    footParent.innerHTML = options;
+                }
+                if (model === "FD2" && knife === "double") {
+                    const options =
+                        "<option value=''>-- Select Footage --</option>" +
+                        "<option value='20'>20</option>" +
+                        "<option value='25'>25</option>" +
+                        "<option value='30'>30</option>" +
+                        "<option value='35'>35</option>" +
+                        "<option value='40'>40</option>" +
+                        "<option value='41'>41</option>" +
+                        "<option value='45'>45</option>" +
+                        "<option value='50'>50</option>" +
+                        "<option value='61'>61</option>";
+                    footParent.innerHTML = options;
+                }
+            }
+
+            function updateFootageDynamic() {
+                const model = modelSelect.value;
+                footageSelect.innerHTML = "<option value=''>-- Select Footage --</option>";
+
+                const validFootages = matrixData.filter((item) => item.model === model).map((item) => item.footage);
+
+                [...new Set(validFootages)].forEach((footage) => {
+                    const option = document.createElement("option");
+                    option.value = footage;
+                    option.textContent = footage;
+                    footageSelect.appendChild(option);
+                });
+            }
+
+            function filterKnife(event) {}
+
+            function filterParts(partList) {
+                if (partList) {
+                    const activeParts = [];
+
+                    partList.forEach((part, index) => {
+                        part.values.forEach((subPart, index) => {
+                            if (part) {
+                                let side = "";
+                                if (subPart.part.side === "left") {
+                                    side = "LH";
+                                }
+                                if (subPart.part.side === "right") {
+                                    side = "RH";
+                                }
+                                activeParts.push(
+                                    "<tr><td>" + side + " " + capitalizeFirstLetter(subPart.part.segment) + "</td><td><strong>" + subPart.part.number + "</strong></td><td>" + subPart.quantity + "</td></tr>"
+                                );
+                            }
+                        });
+                    });
+                return activeParts;
+                }
+            }
+
+            async function loadCSV(url) {
+                try {
+                    const response = await fetch(url);
+                    const text = await response.text();
+                    const data = text.split("\n").map((row) => row.split(","));
+                    console.log(data);
+                } catch (error) {
+                    console.error("Error loading CSV:", error);
+                }
+            }
+
+            const footageDropdown = document.getElementById("footageSelect");
+
+            function capitalizeFirstLetter(val) {
+                return String(val).charAt(0).toUpperCase() + String(val).slice(1);
+            }
+
+            footageDropdown.addEventListener("change", function (e) {
+                const selectedModel = modelDropdown.value;
+                const selectedFootage = e.target.value;
+                const selectedKnife = knifeSelect.value;
+                const selectedCoarse = coarseSelect.value;
+                const selectedSegment = segmentSelect.value;
+
+				console.log(selectedKnife);
+
+
+                if (!selectedFootage) return;
+
+                const filteredModels = matrixData.filter((item) => item.model === selectedModel);
+                const filterKnife = filteredModels.filter((item) => item.knife === selectedKnife);
+                //console.log(filterKnife);
+
+                const filterCoarse = filterKnife.filter((item) => {
+                    console.log(item)
+                    return item.values && item.values.some((val) => val.part.fineness === selectedCoarse);
+                });
+
+                const filteredResults = filterCoarse.filter((item) => item.footage === selectedFootage);
+
+                const resultsContainer = document.getElementById("resultsContainer");
+                resultsContainer.innerHTML = "";
+
+                const activeParts = filterParts(filteredResults);
+
+                const numKits = filteredResults[0].splicekits;
+                const coarse = selectedCoarse;
+                let sections = "<tr><td></td><td>0</td><td>0</td></tr>";
+                let splicekit = "<tr><td></td><td>0</td><td>0</td></tr>";
+
+				if(selectedModel === "FD2") {
+					if(coarse === "fine") {
+						splicekit = "<tr><td>Splice Kit</td><td><strong>" + MCD286493.number + "</strong></td><td>" + numKits + "</td></tr>";
+						sections = "<tr><td>Sections</td><td><strong>" + MCD286462.number + "</strong></td><td>AR</td></tr>";
+					}
+					if (coarse === "coarse") {
+						splicekit = "<tr><td>Splice Kit</td><td><strong>" + MCD286493.number + "</strong></td><td>" + numKits + "</td></tr>";
+						sections = "<tr><td>Sections</td><td><strong>" + MCD286461.number + "</strong></td><td>AR</td></tr>";
+					}
+					if (coarse === "ultra") {
+						splicekit = "<tr><td>Splice Kit</td><td><strong>" + MCD286493.number + "</strong></td><td>" + numKits + "</td></tr>";
+						sections = "<tr><td>NA</td><td>0</td><td>0</td></tr>";
+					}
+				} else {
+					if(coarse === "fine") {
+						splicekit = "<tr><td>Splice Kit</td><td><strong>" + MCD129043.number + "</strong></td><td>" + numKits + "</td></tr>";
+						sections = "<tr><td>Sections</td><td><strong>" + MCD279642.number + "</strong></td><td>AR</td></tr>";
+					}
+					if (coarse === "coarse") {
+						splicekit = "<tr><td>Splice Kit</td><td><strong>" + MCD129043.number + "</strong></td><td>" + numKits + "</td></tr>";
+						sections = "<tr><td>Sections</td><td><strong>" + MCD279641.number + "</strong></td><td>AR</td></tr>";
+					}
+					if (coarse === "ultra") {
+						splicekit = "<tr><td>Splice Kit</td><td><strong>" + MCD129043.number + "</strong></td><td>" + numKits + "</td></tr>";
+						sections = "<tr><td>NA</td><td>0</td><td>0</td></tr>";
+					}
+				}
+                if (activeParts.length > 0) {
+                    activeParts.push(splicekit);
+                    activeParts.push(sections);
+                    const table = document.createElement("table");
+                    table.insertAdjacentHTML("beforeend", activeParts.join(""));
+                    resultsContainer.appendChild(table);
+                } else {
+                    resultsContainer.innerHTML = '<p class="empty-message">No parts found for this model.</p>';
+                }
+            });
+        </script>
+    </body>
+</html>
