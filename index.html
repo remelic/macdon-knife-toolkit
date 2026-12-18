@@ -56,19 +56,53 @@
 					</div>
 				</div>
 				<div id="results-group">
-					<label>Compatible Parts:</label>
+					<label for="results-box">Compatible Parts:</label>
 					<div class="results-box" id="resultsContainer">
 						<p class="empty-message">Select a model above to see its compatible parts.</p>
 					</div>
 				</div>
 			</div>
         </div>
+		<br>
+        <div class="container">
+            <h2>Knife Heads</h2>
+			<div id="flexdiv">
+				<div id="form-container">
+					<div class="form-group">
+						<label for="modelSelect_knife">Model:</label>
+						<select id="modelSelect_knife" onchange="updateKnifeSelect()">
+							<option value="">-- Choose a Model --</option>
+							<option value="M0">FD2 D2 FD2+</option>
+							<option value="M1">FD1 FD75 FD70</option>
+							<option value="M2">D50 D60 D65 D1</option>
+							<option value="M3">973 974</option>
+							<option value="M4">972</option>
+							<option value="M5">960</option>
+							<option value="M6">910 920 930 932</option>
+						</select>
+
+						<label for="knifeSelect_knife">Knife Options:</label>
+						<select id="knifeSelect_knife" onchange="">
+							<option value="">-- Choose a Knife --</option>
+							<option value="single">ONE SIZE FITS ALL</option>
+						</select>
+					</div>
+				</div>
+				<div id="results-group">
+					<label for="results-box-knife">Compatible Parts:</label>
+					<div class="results-box" id="resultsContainer_knife">
+						<p class="empty-message">Select a model above to see its compatible parts.</p>
+					</div>
+				</div>
+			</div>
+        </div>
+
+		
         <script src="parts.js"></script>
         <script src="matrix.js"></script>
         <script>
             const modelDropdown = document.getElementById("modelSelect");
             const seen = new Set();
-            
             
             matrixData.forEach((row) => {
                 if (seen.has(row.model)) return;
@@ -79,6 +113,62 @@
                 option.textContent = row.model;
                 modelDropdown.appendChild(option);
             });            
+
+			function updateKnifeSelect() {
+                const knifeParent = knifeSelect_knife;
+                knifeParent.innerHTML = "";
+                const model = modelSelect_knife.value;
+				if (model === "M0") {
+                    const options =
+                        "<option value='-1'>-- Choose a Knife --</option>" +
+                        "<option value='M00'>ONE SIZE FITS ALL</option>";
+                    knifeParent.innerHTML = options;
+				}
+				if (model === "M1") {
+                    const options =
+                        "<option value='-1'>-- Choose a Knife --</option>" +
+                        "<option value='M10'>Single Knife</option>" +
+                        "<option value='M11'>Double Knife</option>";
+                    knifeParent.innerHTML = options;
+				}
+				if (model === "M2") {
+                    const options =
+                        "<option value='-1'>-- Choose a Knife --</option>" +
+                        "<option value='M20'>Single Knife [20/25]</option>" +
+                        "<option value='M21'>Single Knife [30/35]</option>" +
+                        "<option value='M22'>Double Knife [15/20/25]</option>";
+                        "<option value='M23'>Double Knife [30]</option>";
+                    knifeParent.innerHTML = options;
+				}
+				if (model === "M3") {
+                    const options =
+                        "<option value='-1'>-- Choose a Knife --</option>" +
+                        "<option value='M30'>ONE SIZE FITS ALL</option>";
+                    knifeParent.innerHTML = options;
+				}
+				if (model === "M4") {
+                    const options =
+                        "<option value='-1'>-- Choose a Knife --</option>" +
+                        "<option value='M40'>Single Knife [<20]</option>" +
+                        "<option value='M41'>Single Knife [30/36]</option>" +
+                        "<option value='M42'>Double Knife [<30]</option>";
+                        "<option value='M43'>Double Knife [30/36]</option>";
+                    knifeParent.innerHTML = options;
+				}
+				if (model === "M5") {
+                    const options =
+                        "<option value='-1'>-- Choose a Knife --</option>" +
+                        "<option value='M50'>ONE SIZE FITS ALL</option>";
+                    knifeParent.innerHTML = options;
+				}
+				if (model === "M6") {
+                    const options =
+                        "<option value=''>-- Choose a Knife --</option>" +
+                        "<option value='M60'>Single Knife</option>" +
+                        "<option value='M61'>Double Knife</option>";
+                    knifeParent.innerHTML = options;
+				}
+			}
 
             function updateFootage() {
                 const footParent = footageSelect;
@@ -182,7 +272,7 @@
                                     side = "RH";
                                 }
                                 activeParts.push(
-                                    "<tr><td>" + side + " " + capitalizeFirstLetter(subPart.part.segment) + "</td><td><strong>" + subPart.part.number + "</strong></td><td>" + subPart.quantity + "</td></tr>"
+                                    "<tr><td>" + side + " " + capitalizeFirstLetter(subPart.part.segment) + "</td><td class='part-number'><strong>" + subPart.part.number + "</strong></td><td class='part-quantity'>" + subPart.quantity + "</td></tr>"
                                 );
                             }
                         });
@@ -201,6 +291,83 @@
                     console.error("Error loading CSV:", error);
                 }
             }
+
+			
+
+
+
+
+
+			
+			const modelKnifeheadSelect = document.getElementById("knifeSelect_knife");
+
+			modelKnifeheadSelect.addEventListener("change", function (e) {
+                const selectedModel = modelSelect_knife.value;
+                const knifeOption = e.target.value;
+				const knifeResults = document.getElementById("resultsContainer_knife");
+				console.log(selectedModel);
+				console.log(knifeOption);
+				knifeResults.innerHTML = "";
+				switch(knifeOption)
+				{
+					case 'M00':
+						knifeResults.innerHTML = "MCD226941 (LH & RH)";
+						break;
+
+					case 'M10':
+						knifeResults.innerHTML = "MCD132896 (x1)";
+						break;
+					case 'M11':
+						knifeResults.innerHTML = "MCD132896 (x1 LH) MCD132897 (x1 RH)";
+						break;
+
+					case 'M20':
+						knifeResults.innerHTML = "MCD120832 (x1)";
+						break;
+					case 'M21':
+						knifeResults.innerHTML = "MCD132896 (x1)";
+						break;
+					case 'M22':
+						knifeResults.innerHTML = "MCD120832 (x2)";
+						break;
+					case 'M23':
+						knifeResults.innerHTML = "MCD132896 (x1 LH) MCD132897 (x1 RH)";
+						break;
+
+					case 'M30':
+						knifeResults.innerHTML = "MCD153812 (x1) (LH & RH)";
+						break;
+
+					case 'M40':
+						knifeResults.innerHTML = "MCD120832 (x1)";
+						break;
+					case 'M41':
+						knifeResults.innerHTML = "MCD153812 (x1)";
+						break;
+					case 'M42':
+						knifeResults.innerHTML = "MCD120832 (x2) (LH & RH)";
+						break;
+					case 'M43':
+						knifeResults.innerHTML = "MCD153812 (x1 LH) MCD158962 (x1 RH)";
+						break;
+
+					case 'M50':
+						knifeResults.innerHTML = "MCD37835 (x1) (LH & RH)";
+						break;
+
+					case 'M60':
+						knifeResults.innerHTML = "MCD120832 (x1)";
+						break;
+					case 'M61':
+						knifeResults.innerHTML = "MCD120832 (x1 LH) MCD120832 (x1 RH)";
+						break;
+				}
+			});
+
+
+
+
+
 
             const footageDropdown = document.getElementById("footageSelect");
 
@@ -243,29 +410,29 @@
 
 				if(selectedModel === "FD2") {
 					if(coarse === "fine") {
-						splicekit = "<tr><td>Splice Kit</td><td><strong>" + MCD286493.number + "</strong></td><td>" + numKits + "</td></tr>";
-						sections = "<tr><td>Sections</td><td><strong>" + MCD286462.number + "</strong></td><td>AR</td></tr>";
+						splicekit = "<tr><td>Splice Kit</td><td class='part-number'><strong>" + MCD286493.number + "</strong></td><td class='part-quantity'>" + numKits + "</td></tr>";
+						sections = "<tr><td>Sections</td><td class='part-number'><strong>" + MCD286462.number + "</strong></td><td class='part-quantity'>AR</td></tr>";
 					}
 					if (coarse === "coarse") {
-						splicekit = "<tr><td>Splice Kit</td><td><strong>" + MCD286493.number + "</strong></td><td>" + numKits + "</td></tr>";
-						sections = "<tr><td>Sections</td><td><strong>" + MCD286461.number + "</strong></td><td>AR</td></tr>";
+						splicekit = "<tr><td>Splice Kit</td><td class='part-number'><strong>" + MCD286493.number + "</strong></td><td class='part-quantity'>" + numKits + "</td></tr>";
+						sections = "<tr><td>Sections</td><td class='part-number'><strong>" + MCD286461.number + "</strong></td><td class='part-quantity'>AR</td></tr>";
 					}
 					if (coarse === "ultra") {
-						splicekit = "<tr><td>Splice Kit</td><td><strong>" + MCD286493.number + "</strong></td><td>" + numKits + "</td></tr>";
+						splicekit = "<tr><td>Splice Kit</td><td><strong>" + MCD286493.number + "</strong></td><td class='part-quantity'>" + numKits + "</td></tr>";
 						sections = "<tr><td>NA</td><td>0</td><td>0</td></tr>";
 					}
 				} else {
 					if(coarse === "fine") {
-						splicekit = "<tr><td>Splice Kit</td><td><strong>" + MCD129043.number + "</strong></td><td>" + numKits + "</td></tr>";
-						sections = "<tr><td>Sections</td><td><strong>" + MCD279642.number + "</strong></td><td>AR</td></tr>";
+						splicekit = "<tr><td>Splice Kit</td><td><strong>" + MCD129043.number + "</strong></td><td class='part-quantity'>" + numKits + "</td></tr>";
+						sections = "<tr><td>Sections</td><td><strong>" + MCD279642.number + "</strong></td><td class='part-quantity'>AR</td></tr>";
 					}
 					if (coarse === "coarse") {
-						splicekit = "<tr><td>Splice Kit</td><td><strong>" + MCD129043.number + "</strong></td><td>" + numKits + "</td></tr>";
-						sections = "<tr><td>Sections</td><td><strong>" + MCD279641.number + "</strong></td><td>AR</td></tr>";
+						splicekit = "<tr><td>Splice Kit</td><td class='part-number'><strong>" + MCD129043.number + "</strong></td><td class='part-quantity'>" + numKits + "</td></tr>";
+						sections = "<tr><td>Sections</td><td class='part-number'><strong>" + MCD279641.number + "</strong></td><td class='part-quantity'>AR</td></tr>";
 					}
 					if (coarse === "ultra") {
-						splicekit = "<tr><td>Splice Kit</td><td><strong>" + MCD129043.number + "</strong></td><td>" + numKits + "</td></tr>";
-						sections = "<tr><td>NA</td><td>0</td><td>0</td></tr>";
+						splicekit = "<tr><td>Splice Kit</td><td class='part-number'><strong>" + MCD129043.number + "</strong></td><td class='part-quantity'>" + numKits + "</td></tr>";
+						sections = "<tr><td>NA</td><td>0</td><td class='part-quantity'>0</td></tr>";
 					}
 				}
                 if (activeParts.length > 0) {
